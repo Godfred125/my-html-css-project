@@ -1,0 +1,823 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <style>
+                body {
+                  background-color: white; /* Ensure the iframe has a white background */
+                }
+
+                /* ===== RESET & BASE STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f8f9fa;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===== NAVIGATION (W3Schools-inspired + enhanced) ===== */
+.topnav {
+  background: linear-gradient(to right, #0d1b2a, #1b263b);
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topnav a {
+  float: left;
+  display: block;
+  color: #e0e1dd;
+  text-align: center;
+  padding: 16px 24px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.topnav a:hover {
+  background-color: rgba(46, 196, 182, 0.15);
+  color: #2ec4b6;
+}
+
+.topnav a.active,
+.topnav a.active:hover {
+  background-color: #2ec4b6;
+  color: #0d1b2a;
+  font-weight: 600;
+}
+
+.topnav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: #2ec4b6;
+  transition: width 0.3s ease, left 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.topnav a:hover::after,
+.topnav a.active::after {
+  width: 70%;
+}
+
+/* Clear floats */
+.topnav::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+
+/* ===== LAYOUT ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header.hero {
+  background: linear-gradient(rgba(13, 27, 42, 0.85), rgba(13, 27, 42, 0.95)), 
+              url('https://placehold.co/1600x500/0d1b2a/2ec4b6?text=Reliable+Power+Delivery') no-repeat center center/cover;
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+  margin-bottom: 40px;
+}
+
+header.hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+
+header.hero p {
+  font-size: 1.25rem;
+  max-width: 700px;
+  margin: 0 auto;
+  opacity: 0.9;
+}
+
+section {
+  background: white;
+  border-radius: 10px;
+  padding: 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+section h2 {
+  color: #0d1b2a;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #2ec4b6;
+  display: inline-block;
+}
+
+/* ===== LISTS ===== */
+ul, ol {
+  margin: 1.2rem 0 1.2rem 2rem;
+}
+
+li {
+  margin-bottom: 0.6rem;
+}
+
+ul li::marker {
+  color: #2ec4b6;
+  font-weight: bold;
+}
+
+ol li::marker {
+  color: #0d1b2a;
+  font-weight: bold;
+}
+
+/* ===== TABLES ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 25px 0;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+table thead {
+  background: #0d1b2a;
+  color: white;
+}
+
+table th,
+table td {
+  padding: 14px 18px;
+  text-align: left;
+}
+
+table th {
+  font-weight: 600;
+}
+
+table tbody tr {
+  border-bottom: 1px solid #e9ecef;
+}
+
+table tbody tr:nth-of-type(even) {
+  background-color: #f8f9fa;
+}
+
+table tbody tr:last-child {
+  border-bottom: none;
+}
+
+table tbody tr:hover {
+  background-color: #e9f7f4;
+}
+
+/* ===== CARDS (for product grid) ===== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  height: 160px;
+  object-fit: cover;
+  background-color: #e9ecef;
+}
+
+.card-content {
+  padding: 18px;
+}
+
+.card h3 {
+  color: #1b263b;
+  margin-bottom: 8px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #0d1b2a;
+  color: #a9b7c2;
+  padding: 40px 20px 25px;
+  margin-top: 50px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-col h3 {
+  color: white;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.footer-col h3::after {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 3px;
+  background: #2ec4b6;
+  margin-top: 8px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a:hover {
+  color: #2ec4b6;
+  text-decoration: underline;
+}
+
+.copyright {
+  text-align: center;
+  padding-top: 25px;
+  margin-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.95rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .topnav a {
+    float: none;
+    padding: 14px 20px;
+    font-size: 1rem;
+  }
+
+  header.hero h1 { font-size: 2.2rem; }
+  header.hero p { font-size: 1.1rem; }
+
+  .card-grid { grid-template-columns: 1fr; }
+}
+
+
+              </style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PowerCable | Home</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="topnav">
+    <a href="index.html" class="active">Home</a>
+    <a href="products.html">Products</a>
+    <a href="specs.html">Specs</a>
+    <a href="applications.html">Applications</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <header class="hero">
+    <h1>PowerCable Solutions</h1>
+    <p>Premium Electrical Cables for Industry, Infrastructure & Innovation</p>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Why Trust Our Cables?</h2>
+      <ul>
+        <li><strong>UL, CE, IEC Certified</strong> — Globally recognized safety compliance</li>
+        <li><strong>Fire-Safe Design</strong> — LSZH (Low Smoke Zero Halogen) options available</li>
+        <li><strong>Extreme Environment Ready</strong> — Resists UV, oil, chemicals, moisture</li>
+        <li><strong>Energy Efficient</strong> — Reduced I²R losses = lower operating costs</li>
+      </ul>
+
+      <article>
+        <h3>Our Mission</h3>
+        <p>We engineer conductors that keep the world powered — from smart factories to renewable farms. Founded in 2005, we combine German precision with scalable US manufacturing to deliver cables that perform, last, and exceed code requirements.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Featured Applications</h2>
+      <div class="card-grid">
+        <div class="card">
+          <img src="https://placehold.co/400x250/1b263b/white?text=Industrial" alt="Industrial">
+          <div class="card-content">
+            <h3>🏭 Industrial</h3>
+            <p>Motor control, process automation, hazardous locations (ATEX).</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://placehold.co/400x250/0d1b2a/2ec4b6?text=Energy" alt="Energy">
+          <div class="card-content">
+            <h3>⚡ Energy</h3>
+            <p>Grid substations, solar farms, battery storage interconnects.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://placehold.co/400x250/2ec4b6/0d1b2a?text=Buildings" alt="Buildings">
+          <div class="card-content">
+            <h3>🏢 Smart Buildings</h3>
+            <p>BMS, fire alarms, emergency lighting, structured cabling.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>PowerCable</h3>
+        <p>Reliable power delivery — engineered to last.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="specs.html">Specs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Certifications</h3>
+        <ul>
+          <li>ISO 9001:2015</li>
+          <li>UL Listed</li>
+          <li>CE Marked</li>
+          <li>RoHS Compliant</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2025 PowerCable Solutions. All rights reserved.
+    </div>
+  </footer>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PowerCable | Products</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="topnav">
+    <a href="index.html">Home</a>
+    <a href="products.html" class="active">Products</a>
+    <a href="specs.html">Specs</a>
+    <a href="applications.html">Applications</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <header class="hero">
+    <h1>Our Cable Portfolio</h1>
+    <p>Engineered for performance. Validated for safety.</p>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Product Categories</h2>
+      <div class="card-grid">
+        <div class="card">
+          <img src="https://placehold.co/400x200/0d1b2a/2ec4b6?text=Power+Cables" alt="Power Cables">
+          <div class="card-content">
+            <h3>🔌 Power Cables</h3>
+            <p>1kV to 33kV XLPE-insulated cables for distribution & transmission.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://placehold.co/400x200/1b263b/white?text=Control+Cables" alt="Control Cables">
+          <div class="card-content">
+            <h3>🎛️ Control & Instrumentation</h3>
+            <p>Shielded, multicore cables for SCADA & PLC systems.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://placehold.co/400x200/2ec4b6/0d1b2a?text=Building+Wires" alt="Building Wires">
+          <div class="card-content">
+            <h3>🏠 Building Wires</h3>
+            <p>THHN, NM-B (Romex®-style), and tray cables.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://placehold.co/400x200/0d1b2a/f0f0f0?text=Solar+Cables" alt="Solar Cables">
+          <div class="card-content">
+            <h3>☀️ Solar & EV</h3>
+            <p>PV1-F solar cables & EV charging station cords (Type 2/CCS).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Product Highlights</h2>
+      <ul>
+        <li><strong>CuFlex™ Series</strong> — Ultra-flexible stranded copper for robotics</li>
+        <li><strong>SafeGuard LSZH</strong> — Zero toxic fumes during fire (IEC 60754-2)</li>
+        <li><strong>AquaShield™</strong> — Submersible cables for wastewater & marine use</li>
+        <li><strong>ThermoCore™</strong> — High-temp (150°C) rated for furnaces & ovens</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>PowerCable</h3>
+        <p>Spec. Select. Install. Trust.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="specs.html">Specs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2025 PowerCable Solutions
+    </div>
+  </footer>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PowerCable | Specifications</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="topnav">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="specs.html" class="active">Specs</a>
+    <a href="applications.html">Applications</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <header class="hero">
+    <h1>Technical Specifications</h1>
+    <p>Standards-compliant. Field-tested. Future-ready.</p>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Cable Construction Standards</h2>
+      <p>Compliant with: <strong>IEC 60502, BS 5467, UL 44, NEC Article 310</strong></p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Voltage</th>
+            <th>Conductor</th>
+            <th>Insulation</th>
+            <th>Jacket</th>
+            <th>Standard</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>XLPE Power</td>
+            <td>0.6/1 kV</td>
+            <td>Cu, Class 2</td>
+            <td>XLPE</td>
+            <td>PVC (ST2)</td>
+            <td>IEC 60502-1</td>
+          </tr>
+          <tr>
+            <td>LSZH Control</td>
+            <td>300/500 V</td>
+            <td>Cu, Class 5</td>
+            <td>LSZH</td>
+            <td>LSZH</td>
+            <td>IEC 60754-2</td>
+          </tr>
+          <tr>
+            <td>THHN</td>
+            <td>600 V</td>
+            <td>Cu, solid/stranded</td>
+            <td>PVC/Nylon</td>
+            <td>—</td>
+            <td>UL 83</td>
+          </tr>
+          <tr>
+            <td>PV1-F Solar</td>
+            <td>1.8 kV DC</td>
+            <td>Tinned Cu</td>
+            <td>XLPE (UV)</td>
+            <td>XLPE (UV)</td>
+            <td>IEC 62930</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Installation Best Practices</h2>
+      <ol>
+        <li>Maintain minimum bending radius: <strong>12× OD</strong> for power cables</li>
+        <li>Use IP68-rated glands for outdoor/wet locations</li>
+        <li>Derate ampacity per NEC Table 310.15(C)(1) for >3 current-carrying conductors</li>
+        <li>Perform insulation resistance test: <strong>≥100 MΩ</strong> (500 V DC, 1 min)</li>
+        <li>Label all terminations per ANSI/ISA-5.1 standards</li>
+      </ol>
+
+      <h3>Environmental Ratings</h3>
+      <ul>
+        <li>🌡️ Operating Temp: <strong>-40°C to +90°C</strong> (standard); up to <strong>+150°C</strong> (special)</li>
+        <li>💧 IP Rating: Up to <strong>IP68</strong> (submersible 10m, 24h)</li>
+        <li>☀️ UV Resistance: 25+ years outdoor exposure (ISO 4892-2)</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Engineering Support</h3>
+        <p>Email our team for CAD drawings, BIM objects, or sizing tools.</p>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2025 PowerCable Solutions — Specifications subject to change without notice.
+    </div>
+  </footer>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PowerCable | Applications</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="topnav">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="specs.html">Specs</a>
+    <a href="applications.html" class="active">Applications</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <header class="hero">
+    <h1>Real-World Applications</h1>
+    <p>Where reliability isn’t optional — it’s engineered in.</p>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Industry Use Cases</h2>
+      <article>
+        <h3>🏭 Heavy Industry</h3>
+        <p>Steel mills, chemical plants, and mining operations demand cables that survive vibration, heat, and abrasion.</p>
+        <ul>
+          <li>Arc-resistant control cables for switchgear</li>
+          <li>Oil-resistant tray cables (TC-ER)</li>
+          <li>High-flex drag chain cables (5M+ cycles)</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>⚡ Renewable Energy</h3>
+        <p>From solar farms to offshore wind, we power the clean transition.</p>
+        <ul>
+          <li>PV1-F solar cables (UV + ozone resistant)</li>
+          <li>Wind turbine tower cables (flexing, torsion-tested)</li>
+          <li>BESS (Battery Energy Storage) interconnects</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>🏥 Healthcare & Critical Facilities</h3>
+        <p>Life-safety systems require zero compromise.</p>
+        <ul>
+          <li>Circuit integrity (CI) cables — 2-hour fire rating</li>
+          <li>EMI-shielded for MRI & labs</li>
+          <li>Halogen-free for safe evacuation</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Case Study: Urban Metro Expansion</h2>
+      <p><strong>Challenge:</strong> 40 km of signaling & SCADA cabling in tunnels with high humidity, limited access.</p>
+      <p><strong>Solution:</strong> LSZH armored multicore (600V), IP68 gland kits, pre-terminated with M12 connectors.</p>
+      <p><strong>Result:</strong> Installed 30% faster, zero rework, 5-year warranty honored without claims.</p>
+
+      <h3>Key Success Factors</h3>
+      <ol>
+        <li>Pre-engineered pull-box kits reduced splicing</li>
+        <li>Color-coded cores (IEC 60446) accelerated termination</li>
+        <li>Online tracking for every drum (QR code + cloud log)</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Need a Custom Solution?</h3>
+        <p>We co-engineer cables for your unique environment.</p>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2025 PowerCable Solutions
+    </div>
+  </footer>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.h
